@@ -1,0 +1,16 @@
+# Arquivos de desenvolvimento
+.vscode
+.idea
+
+# Arquivos de build
+obj/
+bin/
+Migrations/
+
+# Arquivos de script pessoais
+*.sh
+scripts/
+
+# Arquivos de documento
+docs/
+

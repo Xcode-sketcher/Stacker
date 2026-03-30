@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Stacker.API/Stacker.API.csproj" />
+  <Project Path="Stacker.Core/Stacker.Core.csproj" />
+    <Project Path="Stacker.Application/Stacker.Application.csproj" />
+  <Project Path="Stacker.Infrastructure/Stacker.Infrastructure.csproj" />
+  <Project Path="Stacker.UnitTests/Stacker.UnitTests.csproj" />
+</Solution>
