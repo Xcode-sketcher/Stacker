@@ -11,6 +11,3 @@ Migrations/
 *.sh
 scripts/
 
-# Arquivos de documento
-docs/
-

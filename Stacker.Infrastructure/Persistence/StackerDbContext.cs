@@ -19,6 +19,25 @@ public class StackerDbContext(DbContextOptions<StackerDbContext> options) : DbCo
         modelBuilder.Entity<UserSkill>().HasKey(us => new { us.IdUser, us.IdSkill });
         modelBuilder.Entity<ProjectComment>().HasKey(pc => pc.Id);
 
+        modelBuilder.Entity<User>().HasIndex(u => u.Email).IsUnique();
+        modelBuilder.Entity<User>().HasIndex(u => u.Active);
+        modelBuilder.Entity<User>().HasIndex(u => u.CreatedAt);
+
+        modelBuilder.Entity<Project>().HasIndex(p => p.Status);
+        modelBuilder.Entity<Project>().HasIndex(p => p.CreatedAt);
+        modelBuilder.Entity<Project>().HasIndex(p => p.IdClient);
+        modelBuilder.Entity<Project>().HasIndex(p => p.IdFreelancer);
+        modelBuilder.Entity<Project>().HasIndex(p => new { p.IdClient, p.Status });
+        modelBuilder.Entity<Project>().HasIndex(p => new { p.IdFreelancer, p.Status });
+
+        modelBuilder.Entity<ProjectComment>().HasIndex(pc => pc.IdProject);
+        modelBuilder.Entity<ProjectComment>().HasIndex(pc => pc.IdUser);
+        modelBuilder.Entity<ProjectComment>().HasIndex(pc => pc.CreatedAt);
+        modelBuilder.Entity<ProjectComment>().HasIndex(pc => new { pc.IdProject, pc.CreatedAt });
+
+        modelBuilder.Entity<UserSkill>().HasIndex(us => us.IdSkill);
+        modelBuilder.Entity<Skill>().HasIndex(s => s.Description);
+
 
         modelBuilder.Entity<Project>()
             .HasOne(p => p.Client)

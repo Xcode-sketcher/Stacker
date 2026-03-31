@@ -5,6 +5,7 @@ using Stacker.Application.Queries.GetAllSkills;
 using Stacker.Application.Queries.GetSkillById;
 using Stacker.Application.ViewModels;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Stacker.API.Controllers;
@@ -12,6 +13,7 @@ namespace Stacker.API.Controllers;
 [ApiController]
 [Route("api/skills")]
 [Produces("application/json")]
+[Authorize]
 public class SkillsController : ControllerBase
 {
     private readonly ISender _sender;

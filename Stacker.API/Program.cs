@@ -52,6 +52,8 @@ builder.Services.AddAuthentication(options =>
 
 });
 
+builder.Services.AddAuthorization();
+
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")!;
 
 builder.Services.AddDbContext<StackerDbContext>(options =>

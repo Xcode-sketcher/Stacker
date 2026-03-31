@@ -9,6 +9,7 @@ using Stacker.Application.Queries.GetProjectById;
 using Stacker.Application.Queries.GetUserById;
 using Stacker.Application.ViewModels;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Stacker.API.Controllers;
@@ -16,6 +17,7 @@ namespace Stacker.API.Controllers;
 [ApiController]
 [Route("api/projects")]
 [Produces("application/json")]
+[Authorize]
 public class ProjectsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -75,6 +77,7 @@ public class ProjectsController : ControllerBase
 
     // PUT: api/projects/2
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Client")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -134,6 +137,7 @@ public class ProjectsController : ControllerBase
 
     // POST: api/projects/2/start
     [HttpPost("{id:int}/start")]
+    [Authorize(Roles = "Client")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Start(int id)
@@ -150,6 +154,7 @@ public class ProjectsController : ControllerBase
 
     // POST: api/projects/2/finish
     [HttpPost("{id:int}/finish")]
+    [Authorize(Roles = "Client")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Finish(int id)

@@ -6,6 +6,7 @@ using Stacker.Application.Queries.GetAllUsers;
 using Stacker.Application.Queries.GetUserById;
 using Stacker.Application.ViewModels;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Stacker.API.Controllers;
@@ -13,6 +14,7 @@ namespace Stacker.API.Controllers;
 [ApiController]
 [Route("api/users")]
 [Produces("application/json")]
+[Authorize]
 public class UsersController : ControllerBase
 {
     private readonly ISender _sender;
@@ -47,6 +49,7 @@ public class UsersController : ControllerBase
 
     // POST: api/users
     [HttpPost]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(UserDetailsViewModel), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Post([FromBody] CreateUserCommand command)
@@ -98,6 +101,7 @@ public class UsersController : ControllerBase
 
     // POST: api/users/login
     [HttpPost("login")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(LoginUserViewModel), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -113,6 +117,7 @@ public class UsersController : ControllerBase
     
     // POST: api/users/register
     [HttpPost("register")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(UserDetailsViewModel), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Register([FromBody] CreateUserCommand command)
